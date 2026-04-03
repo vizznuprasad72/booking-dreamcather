@@ -1,0 +1,387 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="customer.master.cs" Inherits="bookingproject.customer" %>
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>The Dreamcatcher Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+       body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #fdfdfd, #f8f8f8);
+    color: #333;
+}
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px 5px 40px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+           
+    font-size: 28px;
+    font-weight: bold;
+    color: #e94d4e;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+       .logo-area small {
+    display: block;
+    font-size: 14px;
+    color: #888;
+    font-weight: normal;
+}
+        .search-bar {
+            display: flex;
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+
+        .search-bar select,
+        .search-bar input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border-radius: 0;
+        }
+
+        .search-bar button {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-left: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #f5f5f5;
+        }
+
+        .icons-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-circle {
+            background-color: #f2f2f2;
+            padding: 10px;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .icon-circle:hover {
+            background-color: #e0e0e0;
+        }
+
+        .icon-circle i {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #e94d4e;
+            color: white;
+            font-size: 10px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .support {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .support .icon-circle {
+            background-color: #e94d4e;
+            color: white;
+        }
+
+        .support .icon-circle:hover {
+            background-color: #d43c3d;
+        }
+
+        .support-text {
+            line-height: 1.2;
+        }
+
+        .support-text strong {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .support-text small {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-bar {
+            background-color: #f8f8f8;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .nav-bar .category-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background-color: #eeeeee;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-bar .category-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .nav-bar a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-bar a:hover {
+            color: #e94d4e;
+        }
+
+        .hot-deals {
+            margin-left: auto;
+            background-color: #e94d4e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hot-deals:hover {
+            background-color: #d43c3d;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1000;
+            border-radius: 4px;
+            top: 100%;
+            left: 0;
+            border: 1px solid #eee;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            margin: 0;
+            border-bottom: 1px solid #f5f5f5;
+            transition: all 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f9f9f9;
+            color: #e94d4e;
+            padding-left: 20px;
+        }
+
+        /* All Categories Mega Dropdown */
+        .mega-dropdown {
+            position: static;
+        }
+
+        .mega-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 40px;
+            right: 40px;
+            background-color: #fff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 20px;
+            border-radius: 0 0 4px 4px;
+            border: 1px solid #eee;
+            border-top: none;
+        }
+
+        .mega-dropdown:hover .mega-dropdown-content {
+            display: flex;
+        }
+
+        .mega-column {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .mega-column h4 {
+            margin-top: 0;
+            color: #e94d4e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Top Header -->
+        <div class="top-header">
+            <div class="logo-area">
+                The Dreamcatcher Store
+                <small>Follow your dreams, they know the way.</small>
+            </div>
+
+            <div class="search-bar">
+                <asp:DropDownList ID="ddlCategories" runat="server">
+                    <asp:ListItem Text="All Categories" Value="All" />
+                    <asp:ListItem Text="Dreamcatchers" Value="Dreamcatchers" />
+                    <asp:ListItem Text="Jewelry" Value="Jewelry" />
+                    <asp:ListItem Text="Home Decor" Value="HomeDecor" />
+                </asp:DropDownList>
+                <asp:TextBox ID="txtSearch" runat="server" placeholder="Search Products..." CssClass="search-text" />
+                <asp:Button ID="btnSearch" runat="server" Text="🔍" CssClass="search-button" />
+            </div>
+
+            <div class="icons-area">
+                <div class="icon-circle"><i class="fas fa-user"></i></div>
+                <div class="icon-circle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-badge">0</div>
+                </div>
+                <div class="support">
+                    <div class="icon-circle"><i class="fas fa-headphones"></i></div>
+                    <div class="support-text">
+                        <strong>+919222041754</strong><br />
+                        <small>Customer Support</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <div class="dropdown mega-dropdown">
+                <div class="category-btn">
+                    <i class="fas fa-bars"></i> All Categories
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <div class="mega-dropdown-content">
+                    <div class="mega-column">
+                        <h4>Dreamcatchers</h4>
+                        <a href="#">Traditional</a>
+                        <a href="#">Modern</a>
+                        <a href="#">Personalized</a>
+                        <a href="#">Large Size</a>
+                    </div>
+                    <div class="mega-column">
+                        <h4>Jewelry</h4>
+                        <a href="#">Necklaces</a>
+                        <a href="#">Bracelets</a>
+                        <a href="#">Earrings</a>
+                        <a href="#">Rings</a>
+                    </div>
+                    <div class="mega-column">
+                        <h4>Home Decor</h4>
+                        <a href="#">Wall Hangings</a>
+                        <a href="#">Wind Chimes</a>
+                        <a href="#">Dreamcatcher Mobiles</a>
+                        <a href="#">Night Lights</a>
+                    </div>
+                    <div class="mega-column">
+                        <h4>Special Collections</h4>
+                        <a href="#">Boho Chic</a>
+                        <a href="#">Native American</a>
+                        <a href="#">Kids Collection</a>
+                        <a href="#">Wedding Decor</a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#">Home</a>
+            
+            <div class="dropdown">
+                <a href="#">Dreamcatchers <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Traditional Dreamcatchers</a>
+                    <a href="#">Modern Designs</a>
+                    <a href="#">Personalized Dreamcatchers</a>
+                    <a href="#">Large Wall Hangings</a>
+                    <a href="#">Kids Dreamcatchers</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <a href="#">My Account <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Profile</a>
+                    <a href="#">Orders</a>
+                    <a href="#">Wishlist</a>
+                    <a href="#">Addresses</a>
+                    <a href="#">Logout</a>
+                </div>
+            </div>
+            
+            <a href="#">Contact us</a>
+            <div class="hot-deals">Hot Deals</div>
+        </div>
+        
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

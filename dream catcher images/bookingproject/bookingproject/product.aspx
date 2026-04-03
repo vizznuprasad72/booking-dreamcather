@@ -1,0 +1,163 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/admin.Master" AutoEventWireup="true" CodeBehind="product.aspx.cs" Inherits="bookingproject.product" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .auto-style1 {
+            width: 100%;
+        }
+        .auto-style2 {
+            width: 730px;
+        }
+        .auto-style3 {
+            width: 730px;
+            height: 26px;
+        }
+        .auto-style4 {
+            height: 26px;
+        }
+        .auto-style5 {
+            width: 730px;
+            height: 140px;
+        }
+        .auto-style6 {
+            height: 140px;
+        }
+        .auto-style7 {
+            width: 730px;
+            height: 25px;
+        }
+        .auto-style8 {
+            height: 25px;
+        }
+    </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <table class="auto-style1">
+        <tr>
+            <td class="auto-style2">productname</td>
+            <td>
+                <asp:TextBox ID="txtproductname" runat="server"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="txtproductname" ErrorMessage="product name required" ValidationGroup="a2"></asp:RequiredFieldValidator>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="auto-style3">categoryname</td>
+            <td class="auto-style4">
+                <asp:DropDownList ID="DropDownList1" runat="server">
+                </asp:DropDownList>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="auto-style3">product price</td>
+            <td class="auto-style4">
+                <asp:TextBox ID="txtproductprice" runat="server"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ControlToValidate="txtproductprice" ErrorMessage=" product price required" ValidationGroup="a2"></asp:RequiredFieldValidator>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style7"></td>
+            <td class="auto-style8"></td>
+        </tr>
+        <tr>
+            <td class="auto-style2">stock</td>
+            <td>
+                <asp:TextBox ID="txtstock" runat="server"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server" ControlToValidate="txtstock" ErrorMessage="stock required" ValidationGroup="a2"></asp:RequiredFieldValidator>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="auto-style5">product image</td>
+            <td class="auto-style6">
+                <asp:FileUpload ID="FileUpload1" runat="server" />
+                <asp:Image ID="Image3" runat="server" Height="138px" Width="153px" />
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ControlToValidate="FileUpload1" ErrorMessage="image required" ValidationGroup="a2"></asp:RequiredFieldValidator>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">Description</td>
+            <td>
+                <asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style3">
+                <asp:Button ID="btninsert" runat="server" OnClick="btninsert_Click" Text="insert" ValidationGroup="a2" />
+            </td>
+            <td class="auto-style4"></td>
+        </tr>
+        <tr>
+            <td class="auto-style3">
+                <asp:Repeater ID="Repeater1" runat="server">
+                    <HeaderTemplate>
+                        <table border="1" id="example" class="table table-striped table-fixed table-dark">
+                            <thead>
+                            <tr>
+                                <th>product name</th>
+                                <th>category id</th>
+                                 <th>price</th>
+                                <th>stock</th>
+                                <th>Image</th>
+                                <th>action</th>
+                                <th>action</th>
+                                
+                            </tr>
+                                </thead>
+                            <tbody>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <tr> 
+                            <td><%# Eval("pname") %></td>
+                            <td><%# Eval("cid") %></td>
+                             <td><%# Eval("price") %></td>
+                            <td><%# Eval("stock") %></td>
+                            
+                            <td><asp:Image ID="Image2" runat="server" Height="70px" ImageUrl='<%# "data:image/png;base64,"+Convert.ToBase64String((byte[])Eval("image"),0,((byte[])Eval("image")).Length) %>' Width="124px" /></td>
+                             <td>
+                                
+                                <asp:Button ID="btn_edit" OnClick="btn_edit_Click" CommandName='<%# Eval("pid") %>' runat="server" Text="Edit"  /></td>
+                            <td>
+                                <asp:Button ID="btn_delete"  CommandName='<%# Eval("pid") %>' runat="server" Text="Delete"  /></td>
+                               </tr>
+                            
+                    </ItemTemplate>
+                    <FooterTemplate>
+                        </tbody>
+                        </table>
+                    </FooterTemplate>
+
+                </asp:Repeater>
+            </td>
+            <td class="auto-style4">&nbsp;</td>
+        </tr>
+    </table>
+    <script src="datatable/js/code.jquery.com_jquery-3.7.0.js"></script>
+        <script src="datatable/js/cdn.datatables.net_1.13.6_js_jquery.dataTables.min.js"></script>
+        <script src="datatable/js/cdn.datatables.net_buttons_2.4.1_js_dataTables.buttons.min.js"></script>
+        <script src="datatable/js/cdnjs.cloudflare.com_ajax_libs_jszip_3.10.1_jszip.min.js"></script>
+        <script src="datatable/js/cdnjs.cloudflare.com_ajax_libs_pdfmake_0.1.53_pdfmake.min.js"></script>
+        <script src="datatable/js/cdnjs.cloudflare.com_ajax_libs_pdfmake_0.1.53_vfs_fonts.js"></script>
+        <script src="datatable/js/cdn.datatables.net_buttons_2.4.1_js_buttons.html5.min.js"></script>
+        <script src="datatable/js/cdn.datatables.net_buttons_2.4.1_js_buttons.print.min.js"></script>
+
+   <script>
+       $(document).ready(function () {
+           $('#example').DataTable({
+               dom: 'Bfrtip',
+               buttons: [
+                   'copy', 'csv', 'excel', 'pdf', 'print'
+               ]
+           });
+       });
+   </script> 
+</asp:Content>
